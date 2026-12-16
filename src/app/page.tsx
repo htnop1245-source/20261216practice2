@@ -115,7 +115,7 @@ export default function Home() {
   }
 
   const chip = (active: boolean) =>
-    `border px-4 py-2 text-sm transition ${
+    `border px-3.5 py-2.5 text-sm transition sm:px-4 sm:py-2 ${
       active ? "border-ink bg-ink text-paper" : "border-ink/20 text-ink/80 hover:border-ink hover:text-ink"
     }`;
 
@@ -127,23 +127,23 @@ export default function Home() {
 
       {/* 規劃表單 */}
       <section id="planner" className="border-t border-ink/10 bg-white print:hidden">
-        <div className="mx-auto grid max-w-6xl gap-12 px-5 py-24 md:grid-cols-12">
-          <div className="md:col-span-4">
-            <div className="md:sticky md:top-28">
+        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:py-24 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-4">
+            <div className="lg:sticky lg:top-28">
               <p className="text-xs font-medium tracking-[0.3em] text-coral">PLAN YOUR TRIP</p>
-              <h2 className="mt-3 text-4xl font-black leading-tight">
+              <h2 className="mt-3 text-3xl font-black leading-tight sm:text-4xl">
                 填寫你的
                 <br />
                 旅行條件
               </h2>
-              <p className="mt-5 text-sm leading-relaxed text-ink/60">
+              <p className="mt-5 max-w-md text-sm leading-relaxed text-ink/60">
                 條件寫得越具體，推薦就越貼近你。上方的登機證會跟著你的輸入即時更新。
               </p>
             </div>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-12 md:col-span-8">
-            <div className="grid gap-10 sm:grid-cols-2">
+          <form onSubmit={handleSubmit} className="space-y-10 sm:space-y-12 lg:col-span-8">
+            <div className="grid gap-8 sm:grid-cols-2 sm:gap-10">
               <label className="block">
                 <FieldLabel no="01" title="旅遊天數" />
                 <div className="flex items-end gap-3">
@@ -154,7 +154,7 @@ export default function Home() {
                     required
                     value={days}
                     onChange={(e) => setDays(Number(e.target.value))}
-                    className={`${lineInput} text-4xl font-black`}
+                    className={`${lineInput} min-w-0 text-3xl font-black sm:text-4xl`}
                   />
                   <span className="pb-3 text-ink/50">天</span>
                 </div>
@@ -169,12 +169,12 @@ export default function Home() {
                     required
                     value={budget}
                     onChange={(e) => setBudget(Number(e.target.value))}
-                    className={`${lineInput} text-4xl font-black`}
+                    className={`${lineInput} min-w-0 text-3xl font-black sm:text-4xl`}
                   />
                   <select
                     value={currency}
                     onChange={(e) => setCurrency(e.target.value)}
-                    className="mb-2 border border-ink/20 bg-transparent px-2 py-1.5 text-sm outline-none focus:border-coral"
+                    className="mb-2 shrink-0 border border-ink/20 bg-transparent px-2 py-1.5 text-base outline-none focus:border-coral sm:text-sm"
                   >
                     {CURRENCIES.map((c) => (
                       <option key={c}>{c}</option>
@@ -206,7 +206,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="grid gap-10 sm:grid-cols-2">
+            <div className="grid gap-8 sm:grid-cols-2 sm:gap-10">
               <label className="block">
                 <FieldLabel no="05" title="出發地" />
                 <input value={departure} onChange={(e) => setDeparture(e.target.value)} className={lineInput} />
@@ -248,7 +248,7 @@ export default function Home() {
             <button
               type="submit"
               disabled={loading}
-              className="group flex w-full items-center justify-between bg-ink px-8 py-5 text-lg font-medium text-paper transition hover:bg-coral disabled:cursor-not-allowed disabled:opacity-60"
+              className="group flex w-full items-center justify-between bg-ink px-6 py-5 text-base font-medium sm:px-8 sm:text-lg text-paper transition hover:bg-coral disabled:cursor-not-allowed disabled:opacity-60"
             >
               <span>{loading ? "正在為你比對目的地…" : "找出我的目的地"}</span>
               <span className="transition group-hover:translate-x-1">→</span>
@@ -260,9 +260,9 @@ export default function Home() {
       {/* 結果 */}
       <div ref={resultRef} id="results" className="scroll-mt-16 [print-color-adjust:exact]">
         {loading && (
-          <section className="mx-auto max-w-6xl px-5 py-24">
+          <section className="mx-auto max-w-6xl px-5 py-16 md:py-24">
             <p className="text-xs font-medium tracking-[0.3em] text-coral">SEARCHING</p>
-            <p className="mt-3 text-3xl font-black">
+            <p className="mt-3 text-2xl font-black sm:text-3xl">
               {photos.length ? "正在解讀你的照片，比對航程與預算…" : "正在比對航程、預算與季節…"}
             </p>
             <div className="mt-8 h-1 w-full overflow-hidden bg-ink/10">
@@ -273,21 +273,21 @@ export default function Home() {
         )}
 
         {result && resultMeta && (
-          <section className="mx-auto max-w-6xl px-5 py-24 print:py-0">
-            <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <section className="mx-auto max-w-6xl px-5 py-16 md:py-24 print:py-0">
+            <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
               <div>
                 <p className="text-xs font-medium tracking-[0.3em] text-coral">YOUR SHORTLIST</p>
-                <h2 className="mt-3 text-4xl font-black">為你挑選的三個目的地</h2>
+                <h2 className="mt-3 text-3xl font-black sm:text-4xl">為你挑選的三個目的地</h2>
                 <p className="mt-3 text-sm text-ink/60">{metaLine(resultMeta)}</p>
               </div>
               <ResultActions result={result} meta={resultMeta} />
             </div>
-            <blockquote className="mt-8 max-w-3xl border-l-4 border-coral pl-6 text-xl leading-relaxed text-ink/80">
+            <blockquote className="mt-8 max-w-3xl border-l-4 border-coral pl-4 text-lg leading-relaxed sm:pl-6 sm:text-xl text-ink/80">
               {result.summary}
             </blockquote>
 
             {result.photoInsight && (
-              <div className="mt-10 grid max-w-4xl gap-6 bg-paper-dark/60 p-6 sm:grid-cols-[auto_1fr] sm:items-center">
+              <div className="mt-10 grid max-w-4xl gap-5 bg-paper-dark/60 p-5 sm:gap-6 sm:p-6 sm:grid-cols-[auto_1fr] sm:items-center">
                 {photos.length > 0 && (
                   <div className="flex -space-x-4">
                     {photos.map((p, i) => (
@@ -296,7 +296,7 @@ export default function Home() {
                         key={p.id}
                         src={p.dataUrl}
                         alt={`你上傳的照片 ${i + 1}`}
-                        className="h-20 w-20 border-4 border-paper object-cover shadow"
+                        className="h-16 w-16 border-4 border-paper object-cover shadow sm:h-20 sm:w-20"
                         style={{ transform: `rotate(${(i - 1) * 4}deg)` }}
                       />
                     ))}
@@ -309,7 +309,7 @@ export default function Home() {
               </div>
             )}
 
-            <div className="mt-16 space-y-8">
+            <div className="mt-12 space-y-6 sm:space-y-8 md:mt-16">
               {result.recommendations.map((r, i) => (
                 <article
                   key={i}
@@ -317,7 +317,7 @@ export default function Home() {
                   style={{ animationDelay: `${i * 120}ms` }}
                 >
                   <div
-                    className={`group relative flex min-h-[340px] flex-col justify-between overflow-hidden p-8 text-white md:col-span-4 ${
+                    className={`group relative flex min-h-[300px] flex-col justify-between overflow-hidden p-6 text-white sm:min-h-[360px] sm:p-8 md:col-span-5 md:min-h-[340px] lg:col-span-4 print:col-span-4 ${
                       r.photo ? "bg-ink" : i === 0 ? "bg-coral" : "bg-ink"
                     }`}
                   >
@@ -337,18 +337,18 @@ export default function Home() {
 
                     <div className="relative">
                       <div className="flex items-start justify-between">
-                        <p className="text-6xl font-black opacity-60">{String(i + 1).padStart(2, "0")}</p>
+                        <p className="text-5xl font-black opacity-60 sm:text-6xl">{String(i + 1).padStart(2, "0")}</p>
                         {i === 0 && (
                           <span className="bg-coral px-2 py-1 text-[10px] font-medium tracking-[0.3em] text-white">
                             TOP PICK
                           </span>
                         )}
                       </div>
-                      <p className="mt-6 text-xs tracking-[0.3em] opacity-80">{r.country}</p>
-                      <h3 className="mt-2 text-3xl font-black leading-tight drop-shadow">{r.place}</h3>
+                      <p className="mt-4 text-xs tracking-[0.3em] opacity-80 sm:mt-6">{r.country}</p>
+                      <h3 className="mt-2 text-2xl font-black leading-tight drop-shadow sm:text-3xl">{r.place}</h3>
                     </div>
 
-                    <div className="relative mt-10">
+                    <div className="relative mt-8 sm:mt-10">
                       <div className="flex items-baseline justify-between text-xs tracking-[0.2em] opacity-80">
                         <span>MATCH</span>
                         <span className="text-2xl font-black tracking-normal">{r.matchScore}%</span>
@@ -372,21 +372,21 @@ export default function Home() {
                     </div>
                   </div>
 
-                  <div className="p-8 md:col-span-8">
+                  <div className="p-6 sm:p-8 md:col-span-7 lg:col-span-8 print:col-span-8">
                     <p className="leading-relaxed text-ink/80">{r.reason}</p>
 
-                    <dl className="mt-8 grid grid-cols-2 gap-px bg-ink/10 text-sm">
-                      <div className="bg-white py-3 pr-4">
+                    <dl className="mt-6 grid grid-cols-1 gap-px bg-ink/10 text-sm sm:mt-8 sm:grid-cols-2">
+                      <div className="bg-white py-3 sm:pr-4">
                         <dt className="text-xs tracking-[0.2em] text-ink/50">預估花費</dt>
                         <dd className="mt-1 font-bold">{r.estimatedCost}</dd>
                       </div>
-                      <div className="bg-white py-3 pl-4">
+                      <div className="bg-white py-3 sm:pl-4">
                         <dt className="text-xs tracking-[0.2em] text-ink/50">最佳季節</dt>
                         <dd className="mt-1 font-bold">{r.bestSeason}</dd>
                       </div>
                     </dl>
 
-                    <div className="mt-8">
+                    <div className="mt-6 sm:mt-8">
                       <p className="mb-3 text-xs tracking-[0.2em] text-ink/50">必去亮點</p>
                       <ul className="flex flex-wrap gap-2">
                         {r.highlights.map((h, j) => (
@@ -397,8 +397,8 @@ export default function Home() {
                       </ul>
                     </div>
 
-                    <details className="group mt-8 border-t border-ink/10 pt-4">
-                      <summary className="flex cursor-pointer list-none items-center justify-between font-bold">
+                    <details className="group mt-6 border-t border-ink/10 pt-4 sm:mt-8">
+                      <summary className="flex cursor-pointer list-none items-center justify-between py-1 font-bold">
                         建議行程
                         <span className="text-coral transition group-open:rotate-45">＋</span>
                       </summary>

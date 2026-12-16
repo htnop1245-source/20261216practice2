@@ -104,8 +104,8 @@ export default function PhotoUpload({
               setDragging(false);
               addFiles(e.dataTransfer.files);
             }}
-            className={`flex aspect-square flex-col items-center justify-center gap-2 border-2 border-dashed text-center transition ${
-              value.length === 0 ? "col-span-3 aspect-auto py-10" : ""
+            className={`flex flex-col items-center justify-center gap-2 border-2 border-dashed text-center transition ${
+              value.length === 0 ? "col-span-3 py-8 sm:py-10" : "aspect-square"
             } ${dragging ? "border-coral bg-coral/5 text-coral" : "border-ink/20 text-ink/50 hover:border-ink hover:text-ink"}`}
           >
             <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>

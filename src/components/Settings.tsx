@@ -40,7 +40,7 @@ export function SettingsButton() {
     <button
       type="button"
       onClick={() => openSettings()}
-      className="flex items-center gap-2 px-3 py-2 text-ink/70 transition hover:text-coral"
+      className="flex items-center gap-2 px-2 py-2 text-ink/70 transition hover:text-coral sm:px-3"
       aria-label="開啟設定"
     >
       <span className={`block h-2 w-2 rounded-full ${apiKey ? "bg-forest" : "animate-pulse bg-coral"}`} />
@@ -80,10 +80,10 @@ function SettingsDialog({ open, message, onClose }: { open: boolean; message: st
       ref={ref}
       onClose={onClose}
       onClick={(e) => e.target === ref.current && onClose()}
-      className="m-auto w-[calc(100%-2rem)] max-w-lg bg-paper p-0 text-ink shadow-2xl backdrop:bg-ink/60 backdrop:backdrop-blur-sm"
+      className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg overflow-y-auto overscroll-contain bg-paper p-0 text-ink shadow-2xl backdrop:bg-ink/60 backdrop:backdrop-blur-sm"
     >
       <form onSubmit={handleSave}>
-        <div className="flex items-start justify-between border-b border-ink/10 px-8 py-6">
+        <div className="flex items-start justify-between border-b border-ink/10 px-5 py-5 sm:px-8 sm:py-6">
           <div>
             <p className="text-xs font-medium tracking-[0.3em] text-coral">SETTINGS</p>
             <h2 className="mt-2 text-2xl font-black">Gemini API 金鑰</h2>
@@ -93,7 +93,7 @@ function SettingsDialog({ open, message, onClose }: { open: boolean; message: st
           </button>
         </div>
 
-        <div className="space-y-6 px-8 py-6">
+        <div className="space-y-6 px-5 py-5 sm:px-8 sm:py-6">
           {message && <p className="border-l-4 border-coral bg-coral/10 px-4 py-3 text-sm text-coral-dark">{message}</p>}
 
           <p className="text-sm leading-relaxed text-ink/70">
@@ -110,7 +110,7 @@ function SettingsDialog({ open, message, onClose }: { open: boolean; message: st
           </p>
 
           <label className="block">
-            <span className="mb-2 flex items-center justify-between text-sm font-bold">
+            <span className="mb-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-sm font-bold">
               API 金鑰
               {savedKey && <span className="text-xs font-normal text-forest">目前已設定：{maskKey(savedKey)}</span>}
             </span>
@@ -125,7 +125,7 @@ function SettingsDialog({ open, message, onClose }: { open: boolean; message: st
                 placeholder="AIza…"
                 autoComplete="off"
                 spellCheck={false}
-                className="w-full bg-transparent py-2 font-mono text-sm outline-none placeholder:text-ink/30"
+                className="w-full min-w-0 bg-transparent py-2 font-mono text-base outline-none sm:text-sm placeholder:text-ink/30"
               />
               <button
                 type="button"
@@ -144,7 +144,7 @@ function SettingsDialog({ open, message, onClose }: { open: boolean; message: st
           </ul>
         </div>
 
-        <div className="flex items-center justify-between gap-3 border-t border-ink/10 px-8 py-5">
+        <div className="flex items-center justify-between gap-3 border-t border-ink/10 px-5 py-4 sm:px-8 sm:py-5">
           <button
             type="button"
             onClick={handleClear}

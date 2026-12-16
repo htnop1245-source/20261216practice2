@@ -85,11 +85,11 @@ export default function ResultActions({ result, meta }: { result: ShareResult; m
   }
 
   const btn =
-    "flex items-center gap-2 border border-ink/20 px-4 py-2.5 text-sm transition hover:border-ink hover:bg-ink hover:text-paper disabled:cursor-wait disabled:opacity-50";
+    "flex items-center justify-center gap-2 whitespace-nowrap border border-ink/20 px-4 py-3 text-sm transition sm:py-2.5 hover:border-ink hover:bg-ink hover:text-paper disabled:cursor-wait disabled:opacity-50";
 
   return (
     <div className="relative print:hidden">
-      <div className="flex flex-wrap gap-2">
+      <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
         <button type="button" onClick={handleShare} disabled={!!busy} className={`${btn} border-coral bg-coral text-white hover:border-coral-dark hover:bg-coral-dark`}>
           <Icon d={ICONS.share} />
           {busy === "share" ? "分享中…" : "分享"}
@@ -110,7 +110,7 @@ export default function ResultActions({ result, meta }: { result: ShareResult; m
 
       <p
         role="status"
-        className={`absolute left-0 top-full mt-3 bg-ink px-4 py-2 text-sm text-paper shadow-lg transition ${
+        className={`absolute left-0 top-full z-10 mt-3 bg-ink px-4 py-2 text-sm text-paper shadow-lg transition ${
           toast ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-1 opacity-0"
         }`}
       >
