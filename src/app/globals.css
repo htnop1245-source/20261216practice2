@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* 全站使用思源黑體 */
+  --font-sans: var(--font-noto-sans), "Source Han Sans TC", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
+
+@theme {
+  /* 品牌色：紙張白、墨黑、珊瑚橘、森林綠 */
+  --color-paper: #f6f1e9;
+  --color-paper-dark: #ece4d6;
+  --color-ink: #191c1b;
+  --color-coral: #e4572e;
+  --color-coral-dark: #c4431e;
+  --color-forest: #1f4d3f;
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-progress: progress 1.6s ease-in-out infinite;
+  --animate-rise: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes progress {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(250%); }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+::selection {
+  background: var(--color-coral);
+  color: white;
+}
+
+/* 移除 number input 的上下箭頭 */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* 下載 PDF（列印）時只輸出推薦結果 */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  body {
+    background: white;
+  }
+}
