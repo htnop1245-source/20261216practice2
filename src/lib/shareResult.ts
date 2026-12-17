@@ -26,6 +26,7 @@ export type ShareMeta = {
   budget: number;
   currency: string;
   companions: string;
+  month: number; // 預計出發月份，0 代表還沒決定
 };
 
 const C = {
@@ -38,7 +39,8 @@ const C = {
 };
 
 export function metaLine(m: ShareMeta) {
-  return `${m.days} 天 · 每人 ${m.budget.toLocaleString()} ${m.currency} · ${m.companions}`;
+  const base = `${m.days} 天 · 每人 ${m.budget.toLocaleString()} ${m.currency} · ${m.companions}`;
+  return m.month ? `${base} · ${m.month} 月出發` : base;
 }
 
 /** 純文字版本：分享、複製用 */

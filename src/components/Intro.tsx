@@ -7,7 +7,10 @@ type TicketProps = {
   currency: string;
   companions: string;
   departure: string;
+  month: number; // 0 代表還沒決定
 };
+
+const MONTH_ABBR = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
 
 const CITIES = ["京都", "里斯本", "清邁", "雷克雅維克", "峇里島", "布拉格", "首爾", "馬拉喀什", "墨爾本", "伊斯坦堡", "哥本哈根", "函館"];
 
@@ -22,7 +25,7 @@ function formatBudget(n: number) {
   return n >= 10000 ? `${Math.round(n / 1000)}K` : n.toLocaleString();
 }
 
-function Ticket({ days, budget, currency, companions, departure }: TicketProps) {
+function Ticket({ days, budget, currency, companions, departure, month }: TicketProps) {
   return (
     <div className="relative mx-auto w-full max-w-sm pb-40 sm:max-w-md sm:pb-44">
       <div className="absolute -right-4 -top-4 h-28 w-28 rounded-full bg-coral sm:-right-6 sm:-top-6 sm:h-40 sm:w-40" />
@@ -81,7 +84,7 @@ function Ticket({ days, budget, currency, companions, departure }: TicketProps) 
               <span key={i} className="bg-paper/80" style={{ width: [1, 3, 2, 1, 4, 2][i % 6] }} />
             ))}
           </div>
-          <p className="mt-2 truncate text-[10px] tracking-[0.25em] text-paper/40 sm:tracking-[0.3em]">{currency} · ECONOMY · GATE OPEN</p>
+          <p className="mt-2 truncate text-[10px] tracking-[0.25em] text-paper/40 sm:tracking-[0.3em]">{currency} · {MONTH_ABBR[month - 1] ?? "ANYTIME"} · GATE OPEN</p>
         </div>
       </div>
     </div>

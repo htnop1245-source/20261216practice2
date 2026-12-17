@@ -30,6 +30,7 @@ type Result = {
 const COMPANIONS = ["獨旅", "情侶 / 夫妻", "朋友", "家人（含小孩）", "家人（含長輩）", "同事 / 團體"];
 const STYLES = ["自然風景", "逛街購物", "美食", "歷史文化", "海島度假", "冒險刺激", "主題樂園", "放鬆療癒", "夜生活", "攝影打卡"];
 const CURRENCIES = ["TWD", "USD", "JPY", "EUR"];
+const MONTHS = Array.from({ length: 12 }, (_, i) => i + 1); // 狀態用 0 代表還沒決定
 
 function FieldLabel({ no, title, hint }: { no: string; title: string; hint?: string }) {
   return (
@@ -51,6 +52,7 @@ export default function Home() {
   const [companions, setCompanions] = useState(COMPANIONS[0]);
   const [styles, setStyles] = useState<string[]>([]);
   const [departure, setDeparture] = useState("台灣");
+  const [month, setMonth] = useState(0);
   const [notes, setNotes] = useState("");
   const [photos, setPhotos] = useState<UploadedPhoto[]>([]);
 
@@ -96,6 +98,7 @@ export default function Home() {
           companions,
           styles,
           departure,
+          month,
           notes,
           photos: photos.map(({ mimeType, data }) => ({ mimeType, data })),
         }),
@@ -106,7 +109,7 @@ export default function Home() {
       }
       if (!res.ok) throw new Error(data.error || "發生錯誤");
       setResult(data);
-      setResultMeta({ days, budget, currency, companions }); // 記住這次查詢的條件，分享時使用
+      setResultMeta({ days, budget, currency, companions, month }); // 記住這次查詢的條件，分享時使用
     } catch (err) {
       setError(err instanceof Error ? err.message : "發生錯誤");
     } finally {
@@ -122,7 +125,7 @@ export default function Home() {
   return (
     <main className="flex-1">
       <div className="print:hidden">
-        <Intro days={days} budget={budget} currency={currency} companions={companions} departure={departure} />
+        <Intro days={days} budget={budget} currency={currency} companions={companions} departure={departure} month={month} />
       </div>
 
       {/* 規劃表單 */}
@@ -212,18 +215,34 @@ export default function Home() {
                 <input value={departure} onChange={(e) => setDeparture(e.target.value)} className={lineInput} />
               </label>
               <label className="block">
-                <FieldLabel no="06" title="其他需求" hint="選填" />
-                <input
-                  value={notes}
-                  onChange={(e) => setNotes(e.target.value)}
-                  placeholder="例如：想看雪、不想轉機"
-                  className={lineInput}
-                />
+                <FieldLabel no="06" title="預計出發月份" hint="會影響氣候與旺淡季" />
+                <select
+                  value={month}
+                  onChange={(e) => setMonth(Number(e.target.value))}
+                  className={`${lineInput} cursor-pointer`}
+                >
+                  <option value={0}>還沒決定</option>
+                  {MONTHS.map((m) => (
+                    <option key={m} value={m}>
+                      {m} 月
+                    </option>
+                  ))}
+                </select>
               </label>
             </div>
 
+            <label className="block">
+              <FieldLabel no="07" title="其他需求" hint="選填" />
+              <input
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+                placeholder="例如：想看雪、不想轉機"
+                className={lineInput}
+              />
+            </label>
+
             <div>
-              <FieldLabel no="07" title="上傳喜歡的旅遊照片" hint="選填，最多 3 張" />
+              <FieldLabel no="08" title="上傳喜歡的旅遊照片" hint="選填，最多 3 張" />
               <p className="-mt-2 mb-4 text-sm leading-relaxed text-ink/60">
                 放幾張讓你心動的旅行照片，像是以前去過的地方、收藏的風景或網路上看到的畫面。我們會從照片的景色、氛圍與色調，判斷你偏好的旅行風格。
               </p>

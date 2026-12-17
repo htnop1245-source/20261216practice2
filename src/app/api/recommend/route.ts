@@ -32,6 +32,7 @@ type RecommendRequest = {
   companions: string;
   styles: string[];
   departure?: string;
+  month: number; // 預計出發月份 1–12，0 代表還沒決定
   notes?: string;
   photos: { mimeType: string; data: string }[];
 };
@@ -89,6 +90,8 @@ function validate(body: unknown): RecommendRequest | string {
   if (!Number.isFinite(days) || days < 1 || days > 60) return "旅遊天數需介於 1 到 60 天";
   if (!Number.isFinite(budget) || budget <= 0) return "請輸入有效的經費";
   if (typeof b.companions !== "string" || !b.companions.trim()) return "請選擇跟誰去旅遊";
+  const month = b.month === undefined ? 0 : Number(b.month);
+  if (!Number.isInteger(month) || month < 0 || month > 12) return "出發月份格式錯誤";
 
   const styles = Array.isArray(b.styles)
     ? b.styles.filter((s): s is string => typeof s === "string").map((s) => s.slice(0, 30)).slice(0, 12)
@@ -115,6 +118,7 @@ function validate(body: unknown): RecommendRequest | string {
     companions: b.companions.trim().slice(0, 50),
     styles,
     departure: typeof b.departure === "string" ? b.departure.trim().slice(0, 50) : "",
+    month,
     notes: typeof b.notes === "string" ? b.notes.trim().slice(0, 300) : "",
     photos,
   };
@@ -129,6 +133,7 @@ function buildPrompt(r: RecommendRequest) {
 - 旅伴：${r.companions}
 - 喜歡的旅遊方式：${r.styles.length ? r.styles.join("、") : "未選擇（請以照片判斷）"}
 - 出發地：${r.departure || "台灣"}
+- 預計出發月份：${r.month ? `${r.month} 月` : "還沒決定"}
 - 其他需求：${r.notes || "無"}
 ${
   r.photos.length
@@ -144,7 +149,12 @@ ${
 2. 天數要合理，避免飛行時間過長而行程太趕。
 3. 考慮旅伴類型（例如帶小孩、長輩、情侶）的需求。
 4. 每日行程的天數要與使用者的旅遊天數一致（超過 7 天可合併描述）。
-5. 除了 photoWikiTitles 必須是英文維基百科的條目標題（例如 "Fushimi Inari-taisha"、"Kyoto"），其餘全部使用繁體中文回答。`;
+${
+  r.month
+    ? `5. 出發月份是 ${r.month} 月：請優先推薦這個月份氣候合適、值得去的地方，避開雨季、颱風或極端天候；預估花費要反映該月的旺淡季價格；若有當月限定的祭典、花季或活動，請寫進亮點或行程，並在 reason 說明為什麼 ${r.month} 月適合去。`
+    : `5. 使用者還沒決定出發月份：請在 bestSeason 說明最推薦的月份。`
+}
+6. 除了 photoWikiTitles 必須是英文維基百科的條目標題（例如 "Fushimi Inari-taisha"、"Kyoto"），其餘全部使用繁體中文回答。`;
 }
 
 type GeminiResult = {
