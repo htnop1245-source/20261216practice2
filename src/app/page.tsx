@@ -268,7 +268,7 @@ export default function Home() {
             <div className="mt-8 h-1 w-full overflow-hidden bg-ink/10">
               <div className="h-full w-1/3 animate-progress bg-coral" />
             </div>
-            <p className="mt-4 text-sm text-ink/50">通常需要 15 秒左右，請稍候。</p>
+            <p className="mt-4 text-sm text-ink/50">通常需要 5–10 秒，請稍候。</p>
           </section>
         )}
 

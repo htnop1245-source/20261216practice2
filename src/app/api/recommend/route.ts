@@ -3,11 +3,18 @@
 
 import { findPlacePhotos } from "@/lib/placePhotos";
 
-// 速度實測（同一組條件）：gemini-3.5-flash + thinkingLevel "low" 約 11–16 秒，
-// 原本的 gemini-flash-latest 預設推理則要 40 秒到 3 分鐘以上。
-// 主要模型過載（503）或逾時時，自動改用備援模型。
-const MODELS = ["gemini-3.5-flash", "gemini-flash-latest"];
-const TIMEOUT_MS = 45_000;
+// 速度實測（2026-12，同一組條件，含照片時約多 2 秒）：
+//   gemini-3.5-flash-lite      約 4–7 秒
+//   gemini-flash-lite-latest   約 4–6 秒
+//   gemini-3.5-flash           30–50 秒，常逾時或 503 過載
+// lite 模型的推薦與照片解讀品質實測足夠，因此改用 lite 為主。
+// 主要模型過載（503）或逾時時，依序改用備援模型；lite 正常 10 秒內完成，
+// 逾時設短一點，卡住時才能快速換下一個，而不是讓使用者乾等。
+const MODELS: { name: string; timeoutMs: number }[] = [
+  { name: "gemini-3.5-flash-lite", timeoutMs: 20_000 },
+  { name: "gemini-flash-lite-latest", timeoutMs: 20_000 },
+  { name: "gemini-3.5-flash", timeoutMs: 45_000 }, // 最後手段：較慢但兩個 lite 都失敗時仍能給出結果
+];
 
 function geminiUrl(model: string) {
   return `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
@@ -61,7 +68,7 @@ const responseSchema = {
             type: "ARRAY",
             items: { type: "STRING" },
             description:
-              "2 個英文維基百科條目的精確標題，用來抓代表照片：第 1 個是此地最具代表性的風景地標，第 2 個是城市或地區本身",
+              "3 個確實存在的英文維基百科條目精確標題，用來抓代表照片：第 1、2 個是此地最知名的風景地標或景點（例如 \"Tanah Lot\"、\"Cape Manzamo\"），第 3 個是城市或地區本身",
           },
         },
         required: [
@@ -199,14 +206,14 @@ export async function POST(request: Request) {
 
   let lastError = "分析時發生錯誤，請稍後再試";
 
-  for (const model of MODELS) {
+  for (const { name: model, timeoutMs } of MODELS) {
     const started = Date.now();
     try {
       const res = await fetch(geminiUrl(model), {
         method: "POST",
         headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
         body: payload,
-        signal: AbortSignal.timeout(TIMEOUT_MS),
+        signal: AbortSignal.timeout(timeoutMs),
       });
 
       if (!res.ok) {
@@ -238,7 +245,7 @@ export async function POST(request: Request) {
       return Response.json(await attachPhotos(JSON.parse(text)));
     } catch (err) {
       const timedOut = err instanceof DOMException && err.name === "TimeoutError";
-      console.error(`Gemini ${timedOut ? "timeout" : "error"} [${model}]:`, timedOut ? `${TIMEOUT_MS}ms` : err);
+      console.error(`Gemini ${timedOut ? "timeout" : "error"} [${model}]:`, timedOut ? `${timeoutMs}ms` : err);
       lastError = timedOut ? "Gemini 回應逾時，請稍後再試" : "分析時發生錯誤，請稍後再試";
     }
   }
